@@ -5,6 +5,6 @@
   "type": "module",
   "dependencies": {
     "eslint": "10.11.0",
-    "globals": "17.13.0"
+    "globals": "17.14.0"
   }
 }
