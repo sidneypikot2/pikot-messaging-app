@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 files=()
 while IFS= read -r file; do
   # Shell scripts only: script/ and .githooks/ have no extensions, so go by the shebang.
-  head -n1 "$file" | grep -Eq '^#!.*\b(ba)?sh\b' && files+=("$file")
+  grep -Eq '^#!.*\b(ba)?sh\b' <<<"$(head -n1 "$file")" && files+=("$file")
 done < <(git ls-files --cached --others --exclude-standard -- .claude/hooks .claude/cloud-setup.sh '.claude/skills/*/scripts' .githooks script)
 
 if command -v shellcheck >/dev/null; then
